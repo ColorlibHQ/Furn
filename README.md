@@ -16,7 +16,7 @@
   <img alt="Shopify theme check: 0 offenses" src="https://img.shields.io/badge/theme%20check-0%20offenses-success">
   <img alt="Online Store 2.0" src="https://img.shields.io/badge/Online%20Store-2.0%20theme%20blocks-5A31F4">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
-  <img alt="Theme size 114 KB" src="https://img.shields.io/badge/size-114%20KB-informational">
+  <img alt="Theme size 119 KB" src="https://img.shields.io/badge/size-119%20KB-informational">
 </p>
 
 <p align="center">
@@ -131,8 +131,8 @@ only allow on the homepage.
 | Architecture | Theme blocks + JSON templates + section groups |
 | Editable in the theme editor | Every template |
 | `shopify theme check` | **0 errors, 0 warnings** across 102 files |
-| Stylesheets | 1 — `base.css`, 67 KB unminified |
-| Scripts | 1 — `theme.js`, 32 KB unminified, an ES module |
+| Stylesheets | 1 — `base.css`, 69 KB unminified |
+| Scripts | 1 — `theme.js`, 33 KB unminified, an ES module |
 | jQuery | none |
 | CSS framework | none — ~1,500 lines of plain CSS |
 | Carousels | CSS scroll-snap |
@@ -140,7 +140,7 @@ only allow on the homepage.
 | Icons | inline SVG |
 | External CDN requests | none |
 | Build step | none — no Sass, no bundler, no minification |
-| Download size | 114 KB zip |
+| Download size | 119 KB zip |
 
 The original Furn HTML template loads 16 stylesheets and 27 scripts, among them jQuery 1.12.4,
 Bootstrap 4, Owl Carousel, Slick and Magnific Popup. None of that is here.
@@ -174,7 +174,7 @@ blocks/          17 theme blocks — reusable and nestable across sections
 config/          settings_schema.json, settings_data.json (3 styles, 4 colour schemes each)
 layout/          theme.liquid, password.liquid
 locales/         en.default.json (173 storefront strings)
-                 en.default.schema.json (560 theme-editor strings)
+                 en.default.schema.json (564 theme-editor strings)
 sections/        38 sections + 2 section groups (header, footer)
 snippets/        24 shared partials (product card, price, cart, facets, drawing…)
 templates/       14 JSON templates + gift_card.liquid
