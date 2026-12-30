@@ -13,8 +13,8 @@
   endif
 -%}
 <div class="product__inventory" data-fragment="inventory-{{ block.id }}" {{ block.shopify_attributes }}>
-  {%- comment -%} Stock says nothing about a piece that is built after the order. {%- endcomment -%}
-  {%- unless weeks > 0 and variant.available -%}
+  {%- comment -%} Stock says nothing about a gift card or a piece that is built after the order. {%- endcomment -%}
+  {%- unless product.gift_card? or weeks > 0 and variant.available -%}
     <p class="inventory inventory--{{ state }}">{{ label }}</p>
   {%- endunless -%}
 </div>

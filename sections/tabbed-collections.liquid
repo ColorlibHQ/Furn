@@ -70,7 +70,7 @@
 
         {%- if section.settings.show_view_all and block_collection != blank -%}
           <div class="tabs__footer">
-            <a href="{{ block_collection.url }}" class="button button--outline">{{ 'sections.header.view_all' | t: title: block_collection.title | escape }}</a>
+            <a href="{{ block_collection.url }}" class="button button--outline">{{ 'sections.blog.view_all' | t }}<span class="visually-hidden">: {{ block_collection.title | escape }}</span></a>
           </div>
         {%- endif -%}
       </div>

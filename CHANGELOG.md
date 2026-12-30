@@ -2,6 +2,54 @@
 
 All notable changes to the Furn Shopify theme.
 
+## 2.0.0 — 2026-12-30
+
+### Read before updating
+- **Customer accounts.** Shopify has deprecated legacy customer accounts, so this version no
+  longer contains the old login, register, order and address pages. A store that still uses
+  legacy accounts is moved to Shopify's current customer accounts when it publishes a theme
+  without those pages. Customers then sign in with a code sent by email instead of a password.
+- **New design.** Every page has a new layout. Add 2.0 next to your live theme, set it up in the
+  editor, then publish it.
+- **Page banners are gone.** Inner pages now start with a breadcrumb trail and the title. Room
+  and category pages use the collection's own photo.
+
+### Added
+- Room hero: a wide room photo with a text panel over its corner and one product beside it.
+- Rooms: an uneven photo grid of collections with the number of products in each.
+- Materials: customers pick oak, walnut or linen and see a close-up, care notes and a link.
+- Delivery steps: what happens between the order and the doorstep.
+- Dimensions block: a drawing to scale and a table, filled in from product metafields, with a
+  switch between cm and inches. Variants can have their own measurements.
+- Delivery estimate block: turns a lead time in weeks into a date.
+- Product cards show the material and the width, when the product has them.
+- Fabric and finish samples with their names on the product page.
+- Photos of your rooms in the main menu.
+- Sections: video, questions and answers, testimonials, and local pickup availability.
+- Gift cards: send to someone else, with a message and a delivery date. The gift card page now
+  has a QR code, a copy button and Apple Wallet.
+- Shop Pay Installments on the product page and in the cart, for stores that have it.
+- Quick add for products with one option: choose the fabric or finish on the card.
+- Shopify's account menu in the header.
+- Three complete styles, each with four colour schemes: Furn, Furn Moss and Furn Dusk.
+- Minimum, maximum and step quantities on product pages and in the cart, where a product has them.
+- Shopify's standard storefront events, so apps and assistants can follow and update the cart.
+- A page template for questions and answers.
+
+### Changed
+- New typography and colours. Every text and button colour in the three styles meets WCAG AA.
+- Product photos are wide instead of tall, on cards, in the cart and in the gallery.
+- Tabs above the product grid are buttons that scroll sideways on phones.
+- Filters are in a drawer on every screen size, show the number of matching products, and are
+  announced to screen readers.
+- Changing a variant updates price, stock, measurements, instalments and pickup without
+  reloading the page.
+
+### Removed
+- Legacy customer account templates and sections (see above).
+- The page banner section.
+- Shop texts that nothing used.
+
 ## 1.0.1 — 2026-12-30
 
 ### Fixed

@@ -152,7 +152,7 @@ main > .shopify-section:last-child > .section--page { padding-bottom: var(--sect
 
 .section-header__text { display: grid; gap: 0.75rem; max-width: 44rem; }
 .section-header__text p { margin: 0; color: rgb(var(--color-text) / 0.76); }
-.section-header__actions { display: flex; align-items: center; gap: var(--space-md); }
+.section-header__actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
 
 .listing-header { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .listing-header__body { display: grid; align-content: center; justify-items: start; gap: 0.9rem; }
@@ -538,8 +538,10 @@ input[type='number'].quantity__input {
 .card__row .price { font-weight: 600; }
 .card__vendor,
 .card__detail { margin: 0; font-size: var(--text-sm); color: rgb(var(--color-text) / 0.76); }
-.card__detail span { display: inline-block; }
-.card__detail span + span::before { content: '\00b7'; margin-inline: 0.45rem; }
+/* The dot between material and size disappears when the size moves to a second line. */
+.card__detail { display: flex; flex-wrap: wrap; gap: 0 1rem; overflow: clip; }
+.card__detail span { position: relative; margin-inline-start: -1rem; padding-inline-start: 1rem; }
+.card__detail span::before { content: '\00b7'; position: absolute; inset-inline-start: 0.4rem; }
 .card__swatches { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.25rem; }
 
 .swatch {
@@ -592,6 +594,7 @@ input[type='number'].quantity__input {
   overflow-y: auto;
   border-radius: min(var(--radius-media), 0.9rem);
   background-color: rgb(var(--color-background));
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.16);
   opacity: 0;
   visibility: hidden;
   transform: translateY(0.5rem);
@@ -625,6 +628,11 @@ input[type='number'].quantity__input {
   background-color: rgb(var(--color-background));
   color: rgb(var(--color-error));
   font-size: var(--text-sm);
+}
+
+@media screen and (max-width: 749px) {
+  .quick-add__toggle { right: 0.5rem; bottom: 0.5rem; width: 2.25rem; height: 2.25rem; }
+  .quick-add__choices { right: 0.5rem; bottom: 3.25rem; max-height: 15rem; }
 }
 
 /* Price and rating ------------------------------------------------------- */
@@ -1046,6 +1054,11 @@ carousel-nav { display: block; }
 .carousel > * { flex: 0 0 var(--carousel-item, 78%); scroll-snap-align: start; }
 .carousel--products { --edge: max(var(--page-gutter), calc((100vw - var(--page-width)) / 2 + var(--page-gutter))); --carousel-item: 74%; --carousel-item-desktop: calc((min(100vw, var(--page-width)) - 2 * var(--page-gutter) - (var(--columns) - 0.5) * var(--card-gap)) / (var(--columns) + 0.3)); gap: var(--card-gap); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
 .carousel-controls { display: flex; margin-inline-end: -0.75rem; }
+
+@media screen and (max-width: 749px) {
+  .section-header__actions:has(.text-link + .carousel-controls:not([hidden])) { width: 100%; }
+  .testimonials .carousel { margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); scroll-padding-inline: var(--page-gutter); }
+}
 
 @media screen and (min-width: 750px) {
   .carousel > * { flex-basis: var(--carousel-item-desktop, 30%); }
