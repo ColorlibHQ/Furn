@@ -25,7 +25,7 @@
       },
       "block_order": ["eyebrow", "heading", "text", "button"],
       "settings": {
-        "height": 88,
+        "height": 90,
         "overlay_opacity": 0,
         "content_position": "left",
         "boxed": true,
