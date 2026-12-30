@@ -90,7 +90,7 @@
           "type": "material",
           "settings": {
             "name": "Oak",
-            "text": "<p>Pale, hard and slow to mark. Wipe it with a damp cloth, dry it, and oil it once a year.</p>",
+            "text": "<p>Hard, heavy and slow to mark. Wipe it with a damp cloth, dry it, and oil it once a year.</p>",
             "link_label": "See what we make in it"
           }
         },
@@ -144,7 +144,7 @@
         "leather"
       ],
       "settings": {
-        "heading": "Six materials, nothing else",
+        "heading": "Six materials worth knowing",
         "heading_size": "h2",
         "text": "<p>Pick one to see it up close and read how to look after it.</p>",
         "color_scheme": "scheme_4"
