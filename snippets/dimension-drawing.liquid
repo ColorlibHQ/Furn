@@ -1,0 +1,173 @@
+{%- comment -%}
+  Front and side view of a product, drawn to scale. The drawing uses the measurements
+  themselves as coordinates, so a 210 × 92 × 78 sofa really has those proportions.
+  Usage: {% render 'dimension-drawing', w: 210, d: 92, h: 78, seat: 42, shape: 'sofa' %}
+{%- endcomment -%}
+{%- liquid
+  # One unit is a hundredth of the drawing, whatever the size of the product.
+  assign span = w | plus: d
+  assign tall = h | times: 1.35
+  assign base = span
+  if tall > base
+    assign base = tall
+  endif
+  assign u = base | divided_by: 100.0
+  assign gap = u | times: 14
+  assign total_w = u | times: 174
+  assign total_h = u | times: 17 | plus: h
+  assign floor = u | times: 3 | plus: h
+  assign used = w | plus: d | plus: gap
+  assign ax = total_w | minus: used | divided_by: 2.0
+  assign bx = ax | plus: w | plus: gap
+  assign size = u | times: 5.2
+
+  # Parts shared by several shapes.
+  assign leg = h | times: 0.16
+  assign thick = h | times: 0.055
+  if thick < 3
+    assign thick = 3
+  endif
+  if seat == blank or seat == 0
+    assign seat = h | times: 0.55
+  endif
+  assign r = u | times: 1.1
+-%}
+<svg class="drawing" viewBox="0 0 {{ total_w }} {{ total_h }}" role="img" aria-label="{{ label | escape }}" style="--u: {{ size }}px;">
+  <g class="drawing__shape">
+    {%- for view in (1..2) -%}
+      {%- liquid
+        assign x = ax
+        assign l = w
+        if view == 2
+          assign x = bx
+          assign l = d
+        endif
+        assign inner = l | times: 0.06
+      -%}
+      <g transform="translate({{ x }} {{ floor }}) scale(1 -1)">
+        {%- case shape -%}
+          {%- when 'sofa' -%}
+            {%- liquid
+              assign arm_h = h | minus: seat | times: 0.45 | plus: seat | minus: leg
+              assign arm = w | times: 0.085
+              if arm > 20
+                assign arm = 20
+              endif
+              assign seat_h = seat | minus: leg
+              assign back_h = h | minus: seat
+              assign seats = 1
+              if w > 240
+                assign seats = 3
+              elsif w > 125
+                assign seats = 2
+              endif
+              assign seat_w = w | minus: arm | minus: arm | divided_by: seats
+              assign foot = arm | times: 0.5
+              assign foot_end = l | minus: foot
+            -%}
+            {%- if view == 1 -%}
+              {%- for i in (1..seats) -%}
+                {%- assign sx = forloop.index0 | times: seat_w | plus: arm -%}
+                <rect x="{{ sx }}" y="{{ seat }}" width="{{ seat_w }}" height="{{ back_h }}" rx="{{ r }}"/>
+                <rect x="{{ sx }}" y="{{ leg }}" width="{{ seat_w }}" height="{{ seat_h }}" rx="{{ r }}"/>
+              {%- endfor -%}
+              <rect x="0" y="{{ leg }}" width="{{ arm }}" height="{{ arm_h }}" rx="{{ r }}"/>
+              <rect x="{{ w | minus: arm }}" y="{{ leg }}" width="{{ arm }}" height="{{ arm_h }}" rx="{{ r }}"/>
+            {%- else -%}
+              {%- assign arm_top = leg | plus: arm_h -%}
+              <path d="M{{ d | times: 0.7 }} {{ arm_top }}L{{ d | times: 0.8 }} {{ h }}H{{ d }}V{{ leg | times: 1.2 }}H{{ d | times: 0.9 }}Z"/>
+              <rect x="0" y="{{ leg }}" width="{{ d | times: 0.9 }}" height="{{ arm_h }}" rx="{{ r }}"/>
+            {%- endif -%}
+            <path d="M{{ foot }} 0V{{ leg }}M{{ foot_end }} 0V{{ leg }}"/>
+          {%- when 'chair' or 'stool' -%}
+            {%- liquid
+              assign seat_y = seat | minus: thick
+              assign rest = h | minus: seat
+              assign back_y = rest | times: 0.42 | plus: seat
+              assign back_h = rest | times: 0.58
+            -%}
+            <rect x="0" y="{{ seat_y }}" width="{% if view == 1 %}{{ l }}{% else %}{{ l | times: 0.92 }}{% endif %}" height="{{ thick }}" rx="{{ r | divided_by: 2 }}"/>
+            {%- if view == 1 -%}
+              <path d="M{{ inner }} 0L{{ inner | times: 1.6 }} {{ seat_y }}M{{ l | minus: inner }} 0L{{ inner | times: -1.6 | plus: l }} {{ seat_y }}"/>
+              {%- if rest > 4 -%}
+                <path d="M{{ l | times: 0.16 }} {{ seat }}V{{ back_y }}M{{ l | times: 0.84 }} {{ seat }}V{{ back_y }}"/>
+                <rect x="{{ l | times: 0.06 }}" y="{{ back_y }}" width="{{ l | times: 0.88 }}" height="{{ back_h }}" rx="{{ r | times: 2 }}"/>
+              {%- endif -%}
+            {%- else -%}
+              <path d="M{{ inner }} 0L{{ inner | times: 2 }} {{ seat_y }}"/>
+              {%- if rest > 4 -%}
+                <path d="M{{ l | times: 0.95 }} 0L{{ l | times: 0.82 }} {{ seat }}L{{ l | times: 0.97 }} {{ h }}"/>
+              {%- else -%}
+                <path d="M{{ l | times: 0.95 }} 0L{{ l | times: 0.82 }} {{ seat_y }}"/>
+              {%- endif -%}
+            {%- endif -%}
+          {%- when 'table' -%}
+            {%- assign top_y = h | minus: thick -%}
+            <rect x="0" y="{{ top_y }}" width="{{ l }}" height="{{ thick }}" rx="{{ r | divided_by: 2 }}"/>
+            <path d="M{{ inner }} 0L{{ inner | times: 1.5 }} {{ top_y }}H{{ inner | times: 2.4 }}L{{ inner | times: 1.6 }} 0Z"/>
+            <path d="M{{ l | minus: inner }} 0L{{ inner | times: -1.5 | plus: l }} {{ top_y }}H{{ inner | times: -2.4 | plus: l }}L{{ inner | times: -1.6 | plus: l }} 0Z"/>
+          {%- when 'storage' or 'shelf' -%}
+            {%- assign body = h | minus: leg -%}
+            <rect x="0" y="{{ leg }}" width="{{ l }}" height="{{ body }}" rx="{{ r | divided_by: 2 }}"/>
+            <path d="M{{ inner }} 0V{{ leg }}M{{ l | minus: inner }} 0V{{ leg }}"/>
+            {%- if view == 1 -%}
+              {%- if shape == 'storage' -%}
+                {%- assign doors = w | divided_by: 50.0 | round | at_least: 2 -%}
+                {%- assign door = w | divided_by: doors -%}
+                {%- for i in (2..doors) -%}
+                  <path d="M{{ forloop.index | times: door }} {{ leg }}V{{ h }}"/>
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign boards = body | divided_by: 36.0 | round | at_least: 2 -%}
+                {%- assign board = body | divided_by: boards -%}
+                {%- for i in (2..boards) -%}
+                  <path d="M0 {{ forloop.index | times: board | plus: leg }}H{{ w }}"/>
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- when 'lamp' -%}
+            {%- assign shade_y = h | times: 0.74 -%}
+            <rect x="{{ l | times: 0.22 }}" y="0" width="{{ l | times: 0.56 }}" height="{{ thick | divided_by: 2 }}" rx="{{ r | divided_by: 2 }}"/>
+            <path d="M{{ l | times: 0.5 }} {{ thick | divided_by: 2 }}V{{ shade_y }}"/>
+            <path d="M0 {{ shade_y }}H{{ l }}L{{ l | times: 0.8 }} {{ h }}H{{ l | times: 0.2 }}Z"/>
+          {%- when 'bed' -%}
+            {%- assign head = w | times: 0.05 | at_most: 8 -%}
+            {%- assign mattress = seat | minus: leg -%}
+            {%- if view == 1 -%}
+              <rect x="0" y="{{ leg }}" width="{{ w }}" height="{{ h | minus: leg }}" rx="{{ r }}"/>
+              <rect x="{{ head | divided_by: 2 }}" y="{{ leg }}" width="{{ w | minus: head }}" height="{{ mattress }}" rx="{{ r }}"/>
+            {%- else -%}
+              <rect x="0" y="{{ leg }}" width="{{ d | minus: head }}" height="{{ mattress }}" rx="{{ r }}"/>
+              <rect x="{{ d | minus: head }}" y="{{ leg }}" width="{{ head }}" height="{{ h | minus: leg }}" rx="{{ r | divided_by: 2 }}"/>
+            {%- endif -%}
+            <path d="M{{ inner }} 0V{{ leg }}M{{ l | minus: inner }} 0V{{ leg }}"/>
+          {%- else -%}
+            <rect x="0" y="0" width="{{ l }}" height="{{ h }}" rx="{{ r }}"/>
+        {%- endcase -%}
+      </g>
+    {%- endfor -%}
+  </g>
+
+  {%- liquid
+    assign line_y = u | times: 5 | plus: floor
+    assign text_y = u | times: 11.2 | plus: floor
+    assign tick_a = line_y | minus: u
+    assign tick_b = line_y | plus: u
+    assign left = u | times: -4.5 | plus: ax
+    assign right = u | times: 4.5 | plus: bx | plus: d
+    assign top = floor | minus: h
+    assign seat_top = floor | minus: seat
+    assign middle = h | divided_by: 2.0 | plus: top | plus: u | plus: u
+    assign seat_middle = seat | divided_by: 2.0 | plus: seat_top | plus: u | plus: u
+  -%}
+  <path class="drawing__floor" d="M0 {{ floor }}H{{ total_w }}"/>
+  <path class="drawing__lines" d="M{{ ax }} {{ line_y }}h{{ w }}M{{ ax }} {{ tick_a }}V{{ tick_b }}M{{ ax | plus: w }} {{ tick_a }}V{{ tick_b }}M{{ bx }} {{ line_y }}h{{ d }}M{{ bx }} {{ tick_a }}V{{ tick_b }}M{{ bx | plus: d }} {{ tick_a }}V{{ tick_b }}M{{ left }} {{ top }}V{{ floor }}M{{ left | minus: u }} {{ top }}h{{ u | times: 2 }}M{{ left | minus: u }} {{ floor }}h{{ u | times: 2 }}{% if show_seat %}M{{ right }} {{ seat_top }}V{{ floor }}M{{ right | minus: u }} {{ seat_top }}h{{ u | times: 2 }}M{{ right | minus: u }} {{ floor }}h{{ u | times: 2 }}{% endif %}"/>
+  <g class="drawing__text" aria-hidden="true">
+    <text x="{{ w | divided_by: 2.0 | plus: ax }}" y="{{ text_y }}" text-anchor="middle">{% render 'measure', value: w, tag: 'tspan' %}</text>
+    <text x="{{ d | divided_by: 2.0 | plus: bx }}" y="{{ text_y }}" text-anchor="middle">{% render 'measure', value: d, tag: 'tspan' %}</text>
+    <text x="{{ left | minus: u | minus: u }}" y="{{ middle }}" text-anchor="end">{% render 'measure', value: h, tag: 'tspan' %}</text>
+    {%- if show_seat -%}
+      <text x="{{ right | plus: u | plus: u }}" y="{{ seat_middle }}">{% render 'measure', value: seat, tag: 'tspan' %}</text>
+    {%- endif -%}
+  </g>
+</svg>

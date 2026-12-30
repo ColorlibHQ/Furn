@@ -1,0 +1,73 @@
+{%- comment -%}
+  Measurements of the product, with a drawing to scale. Numbers come from metafields in the
+  namespace "custom"; a variant with its own numbers wins over the product.
+{%- endcomment -%}
+{%- liquid
+  assign own = product.selected_or_first_available_variant.metafields.custom
+  assign shared = product.metafields.custom
+  assign w = own.width.value | default: shared.width.value | default: 0 | plus: 0
+  assign d = own.depth.value | default: shared.depth.value | default: 0 | plus: 0
+  assign h = own.height.value | default: shared.height.value | default: 0 | plus: 0
+  assign seat = own.seat_height.value | default: shared.seat_height.value | default: 0 | plus: 0
+  assign weight = own.weight.value | default: shared.weight.value | default: 0 | plus: 0
+  assign shape = shared.shape.value | default: 'box' | downcase
+  assign show_seat = false
+  if seat > 0
+    assign show_seat = true
+  endif
+-%}
+<div class="dimensions" data-fragment="dimensions-{{ block.id }}" {{ block.shopify_attributes }}>
+  {%- if w > 0 or d > 0 or h > 0 -%}
+    <unit-switch class="dimensions__inner">
+      <div class="dimensions__head">
+        <h2 class="h5">{{ 'products.dimensions.title' | t }}</h2>
+        <div class="unit-switch" role="group" aria-label="{{ 'products.dimensions.units' | t }}">
+          <button type="button" data-unit="cm" aria-pressed="{% if settings.measurement_unit == 'in' %}false{% else %}true{% endif %}">{{ 'products.dimensions.cm' | t }}</button>
+          <button type="button" data-unit="in" aria-pressed="{% if settings.measurement_unit == 'in' %}true{% else %}false{% endif %}">{{ 'products.dimensions.in' | t }}</button>
+        </div>
+      </div>
+
+      {%- if w > 0 and d > 0 and h > 0 and block.settings.show_drawing -%}
+        {%- liquid
+          assign unit = settings.measurement_unit | default: 'cm'
+          assign w_text = w | append: ' ' | append: unit
+          assign d_text = d | append: ' ' | append: unit
+          assign h_text = h | append: ' ' | append: unit
+          assign label = 'products.dimensions.drawing' | t: width: w_text, depth: d_text, height: h_text
+        -%}
+        {% render 'dimension-drawing', w: w, d: d, h: h, seat: seat, show_seat: show_seat, shape: shape, label: label %}
+      {%- endif -%}
+
+      <dl class="dimensions__list">
+        {%- if w > 0 -%}<div><dt>{{ 'products.dimensions.width' | t }}</dt><dd>{% render 'measure', value: w %}</dd></div>{%- endif -%}
+        {%- if d > 0 -%}<div><dt>{{ 'products.dimensions.depth' | t }}</dt><dd>{% render 'measure', value: d %}</dd></div>{%- endif -%}
+        {%- if h > 0 -%}<div><dt>{{ 'products.dimensions.height' | t }}</dt><dd>{% render 'measure', value: h %}</dd></div>{%- endif -%}
+        {%- if seat > 0 -%}<div><dt>{{ 'products.dimensions.seat_height' | t }}</dt><dd>{% render 'measure', value: seat %}</dd></div>{%- endif -%}
+        {%- if weight > 0 -%}<div><dt>{{ 'products.dimensions.weight' | t }}</dt><dd>{% render 'measure', value: weight, weight: true %}</dd></div>{%- endif -%}
+      </dl>
+    </unit-switch>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.dimensions.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_drawing",
+      "label": "t:blocks.dimensions.settings.show_drawing.label",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.dimensions.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.dimensions.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

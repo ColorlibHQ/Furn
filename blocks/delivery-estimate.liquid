@@ -1,0 +1,58 @@
+{%- comment -%}
+  When the product will be ready. The metafield custom.lead_time_weeks (whole number) turns
+  into a date counted from today; products without it show the in-stock line.
+{%- endcomment -%}
+{%- liquid
+  assign weeks = product.metafields.custom.lead_time_weeks.value | default: 0 | plus: 0
+  assign available = product.selected_or_first_available_variant.available
+  assign seconds = weeks | times: 604800
+  assign ready = 'now' | date: '%s' | plus: seconds | date: format: 'date'
+-%}
+{%- unless product.gift_card? -%}
+  <div class="delivery" data-fragment="delivery-{{ block.id }}" {{ block.shopify_attributes }}>
+    {%- if available and weeks > 0 or block.settings.stock_heading != blank or block.settings.text != blank -%}
+      {% render 'icon', name: 'truck' %}
+      <div>
+        {%- if available -%}
+          <p class="delivery__heading">
+            {%- if weeks > 0 -%}
+              {{ 'products.delivery.made_to_order' | t: date: ready }}
+            {%- else -%}
+              {{ block.settings.stock_heading | escape }}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+        <div class="rte">{{ block.settings.text }}</div>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:blocks.delivery-estimate.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.delivery-estimate.settings.paragraph__1.content"
+    },
+    {
+      "type": "text",
+      "id": "stock_heading",
+      "label": "t:blocks.delivery-estimate.settings.stock_heading.label",
+      "default": "Delivered within a week"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:blocks.delivery-estimate.settings.text.label",
+      "default": "<p>Say who delivers, and whether they carry it in and put it together.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.delivery-estimate.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

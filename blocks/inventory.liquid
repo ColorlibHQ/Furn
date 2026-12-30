@@ -1,5 +1,6 @@
 {%- liquid
   assign variant = product.selected_or_first_available_variant
+  assign weeks = product.metafields.custom.lead_time_weeks.value | default: 0 | plus: 0
   assign state = 'out'
   assign label = 'products.product.inventory_out_of_stock' | t
   if variant.available
@@ -12,7 +13,10 @@
   endif
 -%}
 <div class="product__inventory" data-fragment="inventory-{{ block.id }}" {{ block.shopify_attributes }}>
-  <p class="inventory inventory--{{ state }}">{{ label }}</p>
+  {%- comment -%} Stock says nothing about a piece that is built after the order. {%- endcomment -%}
+  {%- unless weeks > 0 and variant.available -%}
+    <p class="inventory inventory--{{ state }}">{{ label }}</p>
+  {%- endunless -%}
 </div>
 
 {% schema %}

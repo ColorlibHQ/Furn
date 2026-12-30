@@ -1,0 +1,29 @@
+{%- comment -%}
+  One measurement with both units ready, so the cm/in switch needs no request.
+  Usage: {% render 'measure', value: 210 %}   {% render 'measure', value: 48, weight: true %}   {% render 'measure', value: 210, tag: 'tspan' %}
+{%- endcomment -%}
+{%- liquid
+  assign tag = tag | default: 'span'
+  assign small = 'cm'
+  assign big = 'in'
+  assign factor = 2.54
+  if weight
+    assign small = 'kg'
+    assign big = 'lb'
+    assign factor = 0.4536
+  endif
+  if settings.measurement_unit == 'in'
+    assign inches = value | round: 1
+    assign metric = value | times: factor | round
+  else
+    assign metric = value | round: 1
+    assign inches = value | divided_by: factor | round: 1
+  endif
+  assign inches = inches | append: '' | replace: '.0', ''
+  assign metric = metric | append: '' | replace: '.0', ''
+  assign metric_text = metric | append: ' ' | append: small
+  assign imperial_text = inches | append: ' ' | append: big
+-%}
+<{{ tag }} data-measure data-cm="{{ metric_text }}" data-in="{{ imperial_text }}">
+{%- if settings.measurement_unit == 'in' -%}{{ imperial_text }}{%- else -%}{{ metric_text }}{%- endif -%}
+</{{ tag }}>
