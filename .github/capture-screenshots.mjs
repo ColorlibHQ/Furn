@@ -1,20 +1,16 @@
 /**
- * Regenerates .github/screenshots/*.jpg — the images the README shows.
+ * Regenerates .github/screenshots/*.jpg, the images the README shows.
  *
- * They are captured from https://preview.colorlib.com/theme/furn/, which is the static
- * HTML edition of Furn, not a live Shopify storefront. That is deliberate: this theme and
- * the HTML edition are built from the same `base.css`, so the preview renders exactly what
- * the Liquid renders, and it can be screenshotted without standing up a store with
- * plausible furniture in it. Anything that needs a real storefront — checkout, Markets,
- * Search & Discovery facets — is not screenshotted here.
+ * They are captured from https://preview.colorlib.com/theme/furn-shopify/, the demo that
+ * runs this repository's own Liquid with a sample shop. Set FURN_PREVIEW to capture from
+ * a local preview instead.
  *
  * Playwright is not a dependency of a Shopify theme, so point at an install elsewhere.
- * ESM will not import a bare directory — give it the entry file, not the package folder:
+ * ESM will not import a bare directory, so give it the entry file, not the package folder:
  *
  *   PLAYWRIGHT_PATH="/path/to/node_modules/playwright/index.js" node .github/capture-screenshots.mjs
  *
- * Headless only. Never switch this to `headless: false` — a headed Chrome steals focus
- * from whoever is at the keyboard.
+ * Headless only. A headed Chrome steals focus from whoever is at the keyboard.
  */
 
 import { mkdirSync } from 'node:fs';
@@ -25,7 +21,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'screenshots');
 mkdirSync(out, { recursive: true });
 
-const BASE = process.env.FURN_PREVIEW || 'https://preview.colorlib.com/theme/furn/';
+const BASE = process.env.FURN_PREVIEW || 'https://preview.colorlib.com/theme/furn-shopify/';
 
 const pw = await import(process.env.PLAYWRIGHT_PATH || 'playwright');
 const { chromium } = pw.chromium ? pw : pw.default;
@@ -74,9 +70,6 @@ async function shot(name, { path = '', width = 1200, height = 750, dpr = 1, full
     reducedMotion: 'reduce', // freeze the reveal animations so nothing is caught mid-fade
   });
   const page = await ctx.newPage();
-  // Neither `load` nor `networkidle` ever fires on the preview — something in the font
-  // stack keeps a request open for the life of the page. Wait for the DOM and let
-  // settle() decide when it is actually painted.
   await page.goto(BASE + path, { waitUntil: 'domcontentloaded', timeout: 45_000 });
   await settle(page);
   if (full) await loadEverything(page);
@@ -86,49 +79,55 @@ async function shot(name, { path = '', width = 1200, height = 750, dpr = 1, full
   console.log(`✓ ${name}.jpg`);
 }
 
-// Homepage, above the fold.
-await shot('hero', { height: 675 });
+// Homepage, above the fold, in each style.
+await shot('hero', { height: 800 });
+await shot('style-moss', { path: '?preset=Furn%20Moss', height: 800 });
+await shot('style-dusk', { path: '?preset=Furn%20Dusk', height: 800 });
 
 // The whole homepage, for the collapsed <details> block in the README.
 await shot('homepage-full', { full: true });
 
-await shot('collection-page', { path: 'shop.html' });
-await shot('product-page', { path: 'product.html' });
-await shot('blog-page', { path: 'blog.html' });
-await shot('about-page', { path: 'about.html' });
+await shot('collection-page', { path: 'collections/living-room', height: 800 });
+await shot('product-page', { path: 'products/shell-armchair', height: 800 });
 
-// The tabbed collection grid — the one section that is Furn's rather than shared with Fashe.
-await shot('product-tabs', {
+await shot('materials', {
+  height: 800,
   before: async (page) => {
-    await page.locator('collection-tabs').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
+    await page.locator('.materials').first().evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      window.scrollTo(0, box.top + window.scrollY - (window.innerHeight - box.height) / 2);
+    });
     await settle(page);
   },
 });
 
-// Cart drawer, with something in it — an empty drawer shows nothing worth showing.
-// Quick add opens the drawer, and the open drawer then covers the grid, so each
-// addition has to be followed by closing it again before the next one is clickable.
+// Cart drawer, with something in it: an empty drawer shows nothing worth showing.
 await shot('cart-drawer', {
+  path: 'collections/living-room',
+  height: 800,
   before: async (page) => {
-    const drawer = page.locator('#CartDrawer');
-    for (const i of [0, 1]) {
-      await page.locator('[data-add-to-cart]').nth(i).click();
-      await drawer.waitFor({ state: 'visible' });
-      await page.waitForTimeout(300);
-      await page.keyboard.press('Escape');
-      await drawer.waitFor({ state: 'hidden' });
-    }
+    await page.evaluate(async () => {
+      for (const handle of ['flute-sofa', 'bend-dining-chair']) {
+        const html = await (await fetch(new URL(`../products/${handle}`, location.href))).text();
+        const id = html.match(/name="id"[^>]*value="(\d+)"/)[1];
+        await fetch(new URL('../cart/add.js', location.href), {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id, quantity: 1 }),
+        });
+      }
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await settle(page);
     await page.locator('#CartIconBubble').click();
-    await drawer.waitFor({ state: 'visible' });
+    await page.locator('#CartDrawer').waitFor({ state: 'visible' });
     await settle(page);
     await page.waitForTimeout(500); // let the slide-in finish
   },
 });
 
-// Mobile. 400 CSS px at 2x so the phone shot is not soft next to the desktop ones.
-// Viewport only, not fullPage: the homepage is ~8,700 CSS px tall on a phone, and a
-// 17,000px strip is unreadable in a README and blows past what GitHub will inline.
+// Phone, 400 CSS px at 2x so it is not soft next to the desktop shots. First screen only:
+// a full-length phone strip is unreadable in a README.
 await shot('mobile-view', { width: 400, height: 860, dpr: 2 });
 
 await browser.close();

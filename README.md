@@ -16,11 +16,11 @@
   <img alt="Shopify theme check: 0 offenses" src="https://img.shields.io/badge/theme%20check-0%20offenses-success">
   <img alt="Online Store 2.0" src="https://img.shields.io/badge/Online%20Store-2.0%20theme%20blocks-5A31F4">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
-  <img alt="Theme size 103 KB" src="https://img.shields.io/badge/size-103%20KB-informational">
+  <img alt="Theme size 114 KB" src="https://img.shields.io/badge/size-114%20KB-informational">
 </p>
 
 <p align="center">
-  <img src=".github/screenshots/hero.jpg" alt="Furn free Shopify furniture theme — homepage with a wide room photo, a text panel over its corner and a chair beside it">
+  <img src=".github/screenshots/hero.jpg" alt="Furn free Shopify furniture theme — homepage with a wide room photo with a text panel over its corner and a chair beside it">
 </p>
 
 ## Preview
@@ -33,7 +33,7 @@ styles work. Checkout, payments and customer accounts belong to Shopify, so the 
 
 | | |
 |---|---|
-| <img src=".github/screenshots/collection-page.jpg" width="420" alt="Living room page: a wide room photo, then a grid of sofas and chairs with material, width and fabric colours"> | <img src=".github/screenshots/product-page.jpg" width="420" alt="Sofa page with named fabric samples, a finish date and a drawing with measurements"> |
+| <img src=".github/screenshots/collection-page.jpg" width="420" alt="Living room page: a wide room photo, then a grid of sofas and chairs with material, width and fabric colours"> | <img src=".github/screenshots/product-page.jpg" width="420" alt="Armchair page: a large photo with two smaller ones below it, the price and named fabric samples"> |
 | **Room page** — the collection's photo, then filter by category, fabric, size and price | **Product page** — fabric samples, finish date and a drawing to scale |
 | <img src=".github/screenshots/materials.jpg" width="420" alt="Six material samples beside a large close-up of oak with care notes"> | <img src=".github/screenshots/cart-drawer.jpg" width="420" alt="Ajax cart drawer sliding in over the storefront"> |
 | **Materials** — choose a sample, see it up close | **Cart drawer** — ajax, no page reload |
@@ -130,17 +130,17 @@ only allow on the homepage.
 |---|---|
 | Architecture | Theme blocks + JSON templates + section groups |
 | Editable in the theme editor | Every template |
-| `shopify theme check` | **0 errors, 0 warnings** across @FILES@ files |
-| Stylesheets | 1 — `base.css`, @CSS@ KB unminified |
-| Scripts | 1 — `theme.js`, @JS@ KB unminified, an ES module |
+| `shopify theme check` | **0 errors, 0 warnings** across 102 files |
+| Stylesheets | 1 — `base.css`, 67 KB unminified |
+| Scripts | 1 — `theme.js`, 32 KB unminified, an ES module |
 | jQuery | none |
-| CSS framework | none — ~@LINES@ lines of plain CSS |
+| CSS framework | none — ~1,500 lines of plain CSS |
 | Carousels | CSS scroll-snap |
 | Drawers and pop-ups | native `<dialog>` |
 | Icons | inline SVG |
 | External CDN requests | none |
 | Build step | none — no Sass, no bundler, no minification |
-| Download size | @ZIP@ KB zip |
+| Download size | 114 KB zip |
 
 The original Furn HTML template loads 16 stylesheets and 27 scripts, among them jQuery 1.12.4,
 Bootstrap 4, Owl Carousel, Slick and Magnific Popup. None of that is here.
@@ -170,14 +170,14 @@ shopify theme push                                   # upload
 
 ```
 assets/          base.css (design system), theme.js (custom elements)
-blocks/          @BLOCKS@ theme blocks — reusable and nestable across sections
+blocks/          17 theme blocks — reusable and nestable across sections
 config/          settings_schema.json, settings_data.json (3 styles, 4 colour schemes each)
 layout/          theme.liquid, password.liquid
-locales/         en.default.json (@T1@ storefront strings)
-                 en.default.schema.json (@T2@ theme-editor strings)
-sections/        @SECTIONS@ sections + 2 section groups (header, footer)
-snippets/        @SNIPPETS@ shared partials (product card, price, cart, facets, drawing…)
-templates/       @TEMPLATES@ JSON templates + gift_card.liquid
+locales/         en.default.json (173 storefront strings)
+                 en.default.schema.json (560 theme-editor strings)
+sections/        38 sections + 2 section groups (header, footer)
+snippets/        24 shared partials (product card, price, cart, facets, drawing…)
+templates/       14 JSON templates + gift_card.liquid
 ```
 
 ### Sections specific to Furn
