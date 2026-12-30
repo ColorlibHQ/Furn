@@ -8,8 +8,8 @@
         "newsletter-1": {
           "type": "newsletter",
           "settings": {
-            "heading": "Letters, not noise",
-            "text": "<p>One email when something new arrives. Nothing in between.</p>"
+            "heading": "One letter a month",
+            "text": "<p>New pieces, seconds at half price, and notes from the workshop.</p>"
           }
         },
         "menu-1": {

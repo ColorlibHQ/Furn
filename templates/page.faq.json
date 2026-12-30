@@ -13,35 +13,35 @@
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "<p>Orders leave us within one working day. Delivery takes two to four days after that.</p>",
+            "answer": "<p>Pieces we keep ready arrive within a week. For everything we build to order, the product page shows the date it will be finished, and we call you to agree on a delivery day.</p>",
             "open": true
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Do you ship abroad?",
-            "answer": "<p>Yes. Choose your country at the bottom of any page to see prices in your currency.</p>"
+            "question": "Do you carry it upstairs?",
+            "answer": "<p>Yes. Two people bring it to the room you choose, put it together and take the packaging away. Tell us beforehand about narrow stairs or a small lift.</p>"
           }
         },
         "g2": {
           "type": "group",
           "settings": {
-            "title": "Returns"
+            "title": "Samples and returns"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "How long do I have to send something back?",
-            "answer": "<p>Thirty days from the day it arrives, unworn and with its labels.</p>"
+            "question": "What if it does not suit the room?",
+            "answer": "<p>You have thirty days from the day it arrives. Tell us within that time and we will come and collect it.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "Can I swap a size?",
-            "answer": "<p>Yes. Tell us the size you need when you start the return and we will send it as soon as yours is on its way.</p>"
+            "question": "Can I see the fabric first?",
+            "answer": "<p>Yes. We post up to six samples free of charge. Look at them by daylight and by lamplight before you decide.</p>"
           }
         }
       },

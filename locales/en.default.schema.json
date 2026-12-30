@@ -43,101 +43,6 @@
     "predictive-search": {
       "name": "Search suggestions"
     },
-    "slideshow": {
-      "name": "Slideshow",
-      "settings": {
-        "label": {
-          "label": "Description for screen readers"
-        },
-        "height": {
-          "label": "Height",
-          "options__1": {
-            "label": "Medium"
-          },
-          "options__2": {
-            "label": "Large"
-          },
-          "options__3": {
-            "label": "Full screen"
-          }
-        },
-        "autoplay": {
-          "label": "Change slides automatically",
-          "info": "Stops while a customer points at the slideshow, and stays still for people who ask their device for less motion."
-        },
-        "interval": {
-          "label": "Seconds per slide"
-        },
-        "color_scheme": {
-          "label": "Colour scheme",
-          "info": "Sets the button colours."
-        }
-      },
-      "blocks": {
-        "slide": {
-          "name": "Slide",
-          "settings": {
-            "image": {
-              "label": "Image"
-            },
-            "image_mobile": {
-              "label": "Image on phones",
-              "info": "Optional. A portrait picture works best."
-            },
-            "heading": {
-              "label": "Heading"
-            },
-            "text": {
-              "label": "Text"
-            },
-            "button_label": {
-              "label": "First button label"
-            },
-            "button_link": {
-              "label": "First button link"
-            },
-            "button_label_2": {
-              "label": "Second button label"
-            },
-            "button_link_2": {
-              "label": "Second button link"
-            },
-            "position": {
-              "label": "Text position",
-              "options__1": {
-                "label": "Bottom left"
-              },
-              "options__2": {
-                "label": "Bottom centre"
-              },
-              "options__3": {
-                "label": "Middle left"
-              },
-              "options__4": {
-                "label": "Middle centre"
-              }
-            },
-            "text_color": {
-              "label": "Text colour",
-              "options__1": {
-                "label": "Light"
-              },
-              "options__2": {
-                "label": "Dark"
-              }
-            },
-            "overlay": {
-              "label": "Shade behind the text"
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Slideshow"
-        }
-      }
-    },
     "main-list-collections": {
       "name": "Collections list",
       "settings": {
@@ -158,8 +63,127 @@
         }
       }
     },
+    "materials": {
+      "name": "Materials",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "material": {
+          "name": "Material",
+          "settings": {
+            "name": {
+              "label": "Name"
+            },
+            "image": {
+              "label": "Close-up photo"
+            },
+            "text": {
+              "label": "Care notes"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Materials"
+        }
+      }
+    },
     "cart-drawer": {
       "name": "Cart drawer"
+    },
+    "tabbed_collections": {
+      "name": "Tabbed collections",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "description": {
+          "label": "Description"
+        },
+        "products_to_show": {
+          "label": "Products per tab"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "columns_mobile": {
+          "label": "Columns on mobile",
+          "options__1": {
+            "label": "1 column"
+          },
+          "options__2": {
+            "label": "2 columns"
+          }
+        },
+        "show_view_all": {
+          "label": "Show “View all” link"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "label": {
+              "label": "Tab label",
+              "info": "Defaults to the collection title."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Tabbed collections"
+        }
+      }
     },
     "video": {
       "name": "Video",
@@ -378,43 +402,6 @@
     "cart-icon-bubble": {
       "name": "Cart count"
     },
-    "collection-index": {
-      "name": "Collection index",
-      "settings": {
-        "heading": {
-          "label": "Heading"
-        },
-        "show_count": {
-          "label": "Show number of products"
-        },
-        "color_scheme": {
-          "label": "Colour scheme"
-        }
-      },
-      "blocks": {
-        "collection": {
-          "name": "Collection",
-          "settings": {
-            "collection": {
-              "label": "Collection"
-            },
-            "title": {
-              "label": "Name",
-              "info": "Leave empty to use the collection name."
-            },
-            "image": {
-              "label": "Image",
-              "info": "Leave empty to use the collection image."
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Collection index"
-        }
-      }
-    },
     "featured-collection": {
       "name": "Featured collection",
       "settings": {
@@ -531,10 +518,6 @@
         },
         "sticky": {
           "label": "Stick to top on scroll"
-        },
-        "transparent_home": {
-          "label": "See-through over the first section on the home page",
-          "info": "Best when the home page starts with a slideshow or hero image. Text over the image is white."
         },
         "show_search": {
           "label": "Show search"
@@ -676,6 +659,60 @@
         }
       }
     },
+    "room-hero": {
+      "name": "Room hero",
+      "settings": {
+        "image": {
+          "label": "Room photo",
+          "info": "A wide photo works best, at least 2000 px across."
+        },
+        "heading": {
+          "label": "Heading",
+          "info": "Press Enter to start a new line."
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "First button"
+        },
+        "button_link": {
+          "label": "First button link"
+        },
+        "button_label_2": {
+          "label": "Second button"
+        },
+        "button_link_2": {
+          "label": "Second button link"
+        },
+        "header__1": {
+          "content": "Product beside the photo"
+        },
+        "show_product": {
+          "label": "Show a product"
+        },
+        "product_label": {
+          "label": "Label"
+        },
+        "product": {
+          "label": "Product"
+        },
+        "header__2": {
+          "content": "Colors"
+        },
+        "color_scheme": {
+          "label": "Section"
+        },
+        "panel_color_scheme": {
+          "label": "Text panel"
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Room hero"
+        }
+      }
+    },
     "main-article": {
       "name": "Blog post",
       "settings": {
@@ -745,6 +782,64 @@
         }
       }
     },
+    "rooms": {
+      "name": "Rooms",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "show_count": {
+          "label": "Show the number of products"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "room": {
+          "name": "Room",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "heading": {
+              "label": "Name",
+              "info": "Leave empty to use the collection title."
+            },
+            "image": {
+              "label": "Photo",
+              "info": "Leave empty to use the collection image."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Rooms"
+        }
+      }
+    },
     "footer": {
       "name": "Footer",
       "settings": {
@@ -805,6 +900,53 @@
         }
       }
     },
+    "delivery-steps": {
+      "name": "Delivery steps",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "time": {
+              "label": "When"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Delivery steps"
+        }
+      }
+    },
     "main-404": {
       "name": "404 page",
       "settings": {
@@ -823,6 +965,9 @@
           },
           "options__2": {
             "label": "Grid"
+          },
+          "options__3": {
+            "label": "One wide, then two side by side"
           }
         },
         "media_ratio": {
@@ -838,6 +983,9 @@
           },
           "options__4": {
             "label": "Tall (2:3)"
+          },
+          "options__5": {
+            "label": "Landscape"
           }
         },
         "sticky_info": {
@@ -858,6 +1006,9 @@
       "settings": {
         "show_description": {
           "label": "Show collection description"
+        },
+        "show_image": {
+          "label": "Show the collection photo"
         },
         "enable_filtering": {
           "label": "Enable filtering",
@@ -1127,75 +1278,6 @@
           "name": "Announcement bar"
         }
       }
-    },
-    "tabbed_collections": {
-      "name": "Tabbed collections",
-      "settings": {
-        "eyebrow": {
-          "label": "Eyebrow"
-        },
-        "heading": {
-          "label": "Heading"
-        },
-        "heading_size": {
-          "label": "Heading size",
-          "options__1": {
-            "label": "Small"
-          },
-          "options__2": {
-            "label": "Medium"
-          },
-          "options__3": {
-            "label": "Large"
-          }
-        },
-        "description": {
-          "label": "Description"
-        },
-        "products_to_show": {
-          "label": "Products per tab"
-        },
-        "columns": {
-          "label": "Columns on desktop"
-        },
-        "columns_mobile": {
-          "label": "Columns on mobile",
-          "options__1": {
-            "label": "1 column"
-          },
-          "options__2": {
-            "label": "2 columns"
-          }
-        },
-        "show_view_all": {
-          "label": "Show “View all” link"
-        },
-        "view_all_label": {
-          "label": "“View all” label"
-        },
-        "color_scheme": {
-          "label": "Color scheme"
-        }
-      },
-      "blocks": {
-        "tab": {
-          "name": "Tab",
-          "settings": {
-            "collection": {
-              "label": "Collection"
-            },
-            "label": {
-              "label": "Tab label",
-              "info": "Defaults to the collection title."
-            }
-          }
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Tabbed collections"
-        }
-      }
     }
   },
   "blocks": {
@@ -1209,34 +1291,6 @@
       "presets": {
         "preset__1": {
           "name": "Vendor"
-        }
-      }
-    },
-    "size-guide": {
-      "name": "Size guide",
-      "settings": {
-        "label": {
-          "label": "Label"
-        },
-        "option_name": {
-          "label": "Show when the product has this option",
-          "info": "For example Size. Leave empty to show it on every product."
-        },
-        "page": {
-          "label": "Page",
-          "info": "Optional. Connect it to a product metafield to show a different guide per product."
-        },
-        "table": {
-          "label": "Size table",
-          "info": "Used when no page is chosen. One row per line, with commas between the cells. The first row is the heading."
-        },
-        "note": {
-          "label": "Note under the table"
-        }
-      },
-      "presets": {
-        "preset__1": {
-          "name": "Size guide"
         }
       }
     },
@@ -1299,6 +1353,22 @@
       "presets": {
         "preset__1": {
           "name": "Heading"
+        }
+      }
+    },
+    "dimensions": {
+      "name": "Dimensions",
+      "settings": {
+        "show_drawing": {
+          "label": "Show the line drawing"
+        },
+        "paragraph__1": {
+          "content": "Fill in the product metafields custom.width, custom.depth and custom.height (numbers). Optional: custom.seat_height, custom.weight and custom.shape, which can be sofa, chair, stool, table, storage, shelf, lamp or bed. Variants can have their own numbers."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Dimensions"
         }
       }
     },
@@ -1421,6 +1491,25 @@
         }
       }
     },
+    "delivery-estimate": {
+      "name": "Delivery estimate",
+      "settings": {
+        "paragraph__1": {
+          "content": "Fill in the product metafield custom.lead_time_weeks (whole number) for made-to-order products. The theme then shows the date it should be ready."
+        },
+        "stock_heading": {
+          "label": "Heading for products in stock"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Delivery estimate"
+        }
+      }
+    },
     "price": {
       "name": "Price",
       "settings": {
@@ -1518,6 +1607,19 @@
           "name": "Quantity selector"
         }
       }
+    },
+    "material": {
+      "name": "Material line",
+      "settings": {
+        "paragraph__1": {
+          "content": "Shows the product metafield custom.material, for example: Solid oak, wool seat. Nothing is shown when it is empty."
+        }
+      },
+      "presets": {
+        "preset__1": {
+          "name": "Material line"
+        }
+      }
     }
   },
   "settings_schema": {
@@ -1536,6 +1638,10 @@
             "text": {
               "label": "Text"
             },
+            "heading": {
+              "label": "Heading",
+              "info": "Used for headings. The text color is used when it is empty."
+            },
             "button": {
               "label": "Solid button background"
             },
@@ -1550,9 +1656,6 @@
             },
             "border": {
               "label": "Borders and rules"
-            },
-            "heading": {
-              "label": "Heading"
             }
           }
         }
@@ -1617,15 +1720,6 @@
     "product_cards": {
       "name": "Product cards",
       "settings": {
-        "card_layout": {
-          "label": "Grid",
-          "options__1": {
-            "label": "Edge to edge"
-          },
-          "options__2": {
-            "label": "Spaced, within the page"
-          }
-        },
         "card_image_ratio": {
           "label": "Image ratio",
           "options__1": {
@@ -1639,6 +1733,9 @@
           },
           "options__4": {
             "label": "Tall (2:3)"
+          },
+          "options__5": {
+            "label": "Landscape (4:3)"
           }
         },
         "card_hover_image": {
@@ -1656,6 +1753,20 @@
         },
         "card_show_swatches": {
           "label": "Show colour swatches"
+        },
+        "card_show_size": {
+          "label": "Show the width",
+          "info": "Uses the product metafield custom.width."
+        },
+        "measurement_unit": {
+          "label": "Your measurements are in",
+          "info": "The unit of the numbers in your product metafields. Customers can switch between cm and in on the product page.",
+          "options__1": {
+            "label": "Centimeters and kilograms"
+          },
+          "options__2": {
+            "label": "Inches and pounds"
+          }
         }
       }
     },

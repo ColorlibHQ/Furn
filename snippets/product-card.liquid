@@ -1,8 +1,11 @@
 {%- comment -%}
-  Usage: {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+  Usage: {% render 'product-card', product: product, sizes: '(min-width: 990px) 33vw, 50vw' %}
+  The material line and the short size come from the metafields custom.material and custom.width.
 {%- endcomment -%}
 {%- liquid
   case settings.card_image_ratio
+    when 'landscape'
+      assign ratio_class = 'media--landscape'
     when 'square'
       assign ratio_class = 'media--square'
     when 'portrait'
@@ -13,19 +16,22 @@
       assign ratio_class = 'media--adapt'
   endcase
 
-  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign image_sizes = sizes | default: '(min-width: 990px) 33vw, 50vw'
+  assign image_loading = loading | default: 'lazy'
 -%}
 
 {%- if product == blank -%}
   <div class="card">
     <div class="card__media">
       <div class="media {{ ratio_class }}">
-        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
       </div>
     </div>
     <div class="card__info">
-      <p class="card__title">{{ 'onboarding.product_title' | t }}</p>
-      <div class="price"><span>{{ 1999 | money }}</span></div>
+      <div class="card__row">
+        <p class="card__title">{{ 'onboarding.product_title' | t }}</p>
+        <div class="price"><span>{{ 19900 | money }}</span></div>
+      </div>
     </div>
   </div>
 {%- else -%}
@@ -61,7 +67,7 @@
             | image_url: width: 1200
             | image_tag:
               class: 'card__image--primary',
-              loading: 'lazy',
+              loading: image_loading,
               widths: '180, 275, 360, 533, 720, 940, 1200',
               sizes: image_sizes,
               alt: product.featured_image.alt
@@ -79,7 +85,7 @@
             }}
           {%- endif -%}
         {%- else -%}
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {%- endif -%}
       </a>
 
@@ -121,6 +127,7 @@
               <div class="quick-add__choices">
                 {%- for variant in product.variants -%}
                   {%- assign choice = variant.options[choice_index] -%}
+                  {%- assign swatch = product.options_with_values[choice_index].values[forloop.index0].swatch -%}
                   <button
                     type="submit"
                     name="id"
@@ -128,7 +135,10 @@
                     aria-label="{{ 'products.product.quick_add_variant' | t: title: product.title, variant: choice | escape }}"
                     {% unless variant.available %}disabled{% endunless %}
                   >
-                    {{- choice | escape -}}
+                    {%- if swatch -%}
+                      <span class="swatch" style="{% render 'swatch-style', swatch: swatch %}"></span>
+                    {%- endif -%}
+                    <span>{{ choice | escape }}</span>
                   </button>
                 {%- endfor -%}
               </div>
@@ -144,11 +154,26 @@
         <p class="card__vendor">{{ product.vendor }}</p>
       {%- endif -%}
 
-      <h3 class="card__title">
-        <a href="{{ product.url }}">{{ product.title | escape }}</a>
-      </h3>
+      <div class="card__row">
+        <h3 class="card__title">
+          <a href="{{ product.url }}">{{ product.title | escape }}</a>
+        </h3>
+        {% render 'price', product: product %}
+      </div>
 
-      {% render 'price', product: product %}
+      {%- liquid
+        assign material = product.metafields.custom.material.value
+        assign width = product.metafields.custom.width.value
+      -%}
+      {%- if material != blank or width != blank -%}
+        <p class="card__detail">
+          {%- if material != blank -%}<span>{{ material | escape }}</span>{%- endif -%}
+          {%- if width != blank and settings.card_show_size -%}
+            {%- capture size -%}{{ width }} {{ settings.measurement_unit | default: 'cm' }}{%- endcapture -%}
+            <span>{{ 'products.dimensions.short_width' | t: width: size }}</span>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
 
       {%- if settings.card_show_rating -%}
         {% render 'rating', product: product %}

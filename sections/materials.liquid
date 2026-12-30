@@ -1,0 +1,175 @@
+{%- comment -%}
+  Materials: sample chips on one side, a large photo of the chosen material and its care
+  notes on the other. Every panel is in the page, so nothing is requested when switching.
+{%- endcomment -%}
+{%- assign uid = section.id | replace: '_', '-' -%}
+
+<section class="section color-{{ section.settings.color_scheme }} color-scheme">
+  <collection-tabs class="materials page-width">
+    <div class="materials__intro">
+      <div class="section-header__text">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {{ section.settings.text }}
+      </div>
+
+      <div class="materials__chips" role="tablist" aria-label="{{ 'products.materials' | t }}">
+        {%- for block in section.blocks -%}
+          <button
+            class="material-chip"
+            role="tab"
+            type="button"
+            id="material-{{ uid }}-{{ forloop.index }}"
+            aria-controls="material-panel-{{ uid }}-{{ forloop.index }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="material-chip__sample">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 300, height: 300, crop: 'center' | image_tag: loading: 'lazy', widths: '150, 300', sizes: '8rem', alt: '' }}
+              {%- endif -%}
+            </span>
+            <span class="material-chip__name">{{ block.settings.name | escape }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="materials__panels">
+      {%- for block in section.blocks -%}
+        <div
+          class="material"
+          role="tabpanel"
+          id="material-panel-{{ uid }}-{{ forloop.index }}"
+          aria-labelledby="material-{{ uid }}-{{ forloop.index }}"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          <div class="material__photo">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200, 1600', sizes: '(min-width: 990px) 58vw, 100vw', alt: block.settings.image.alt }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="material__note">
+            <h3>{{ block.settings.name | escape }}</h3>
+            <div class="rte">{{ block.settings.text }}</div>
+            {%- if block.settings.link_label != blank -%}
+              <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="text-link">{{ block.settings.link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </collection-tabs>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.materials.name",
+  "tag": "section",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.materials.settings.heading.label",
+      "default": "What it is made of"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.materials.settings.heading_size.label",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.materials.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.materials.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.materials.settings.heading_size.options__3.label"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.materials.settings.text.label",
+      "default": "<p>Pick a material to see it up close and read how to look after it.</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.materials.settings.color_scheme.label",
+      "default": "scheme_4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "material",
+      "name": "t:sections.materials.blocks.material.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.materials.blocks.material.settings.name.label",
+          "default": "Oak"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.materials.blocks.material.settings.image.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.materials.blocks.material.settings.text.label",
+          "default": "<p>Wipe with a damp cloth and dry it straight away. Oil once a year.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.materials.blocks.material.settings.link_label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.materials.blocks.material.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.materials.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "material",
+          "settings": {
+            "name": "Oak"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Walnut"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "name": "Linen"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

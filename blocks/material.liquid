@@ -1,0 +1,22 @@
+{%- comment -%} One line saying what the product is made of, from the metafield custom.material. {%- endcomment -%}
+{%- assign material = product.metafields.custom.material.value -%}
+{%- if material != blank -%}
+  <p class="product__material" {{ block.shopify_attributes }}>{{ material | escape }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.material.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.material.settings.paragraph__1.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.material.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

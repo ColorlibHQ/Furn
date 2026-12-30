@@ -8,7 +8,7 @@
         "announcement-1": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $100"
+            "text": "Free fabric samples, posted within two days"
           }
         }
       },
@@ -16,7 +16,7 @@
         "announcement-1"
       ],
       "settings": {
-        "color_scheme": "scheme_3",
+        "color_scheme": "scheme_2",
         "interval": 5
       }
     },
@@ -24,13 +24,12 @@
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "layout": "center",
+        "layout": "left",
         "sticky": true,
         "show_search": true,
         "show_account": true,
-        "show_bottom_border": true,
+        "show_bottom_border": false,
         "color_scheme": "scheme_1",
-        "transparent_home": true,
         "mega_menu_images": true
       }
     }

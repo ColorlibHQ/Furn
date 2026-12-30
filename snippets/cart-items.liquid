@@ -13,12 +13,12 @@
       endif
     -%}
     <div class="cart-item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
-      <a href="{{ item.url }}" class="media media--portrait" tabindex="-1" aria-hidden="true">
+      <a href="{{ item.url }}" class="media media--landscape" tabindex="-1" aria-hidden="true">
         {%- if item.image -%}
           {{
             item.image
-            | image_url: width: 300
-            | image_tag: loading: 'lazy', widths: '110, 220, 330', sizes: '5.5rem', alt: item.image.alt
+            | image_url: width: 440
+            | image_tag: loading: 'lazy', widths: '110, 220, 330, 440', sizes: '(min-width: 990px) 11rem, 6.5rem', alt: item.image.alt
           }}
         {%- endif -%}
       </a>

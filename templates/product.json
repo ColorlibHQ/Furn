@@ -3,10 +3,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "vendor",
-          "settings": {}
-        },
         "title": {
           "type": "title",
           "settings": {
@@ -16,7 +12,7 @@
         "price": {
           "type": "price",
           "settings": {
-            "show_tax_note": true,
+            "show_tax_note": false,
             "show_installments": true
           }
         },
@@ -51,40 +47,52 @@
         "shipping": {
           "type": "accordion",
           "settings": {
-            "heading": "Shipping and returns",
-            "content": "<p>Free standard shipping on orders over $100. Returns accepted within 30 days.</p>"
+            "heading": "Returns",
+            "content": "<p>Live with it for 30 days. If it is not right, we collect it and refund you. Pieces made to your own measurements are the exception.</p>"
           }
         },
-        "size-guide": {
-          "type": "size-guide",
+        "material": {
+          "type": "material",
+          "settings": {}
+        },
+        "delivery": {
+          "type": "delivery-estimate",
           "settings": {
-            "label": "Size guide"
+            "stock_heading": "Delivered within a week",
+            "text": "<p>Two people carry it in, put it together and take the packaging away.</p>"
+          }
+        },
+        "dimensions": {
+          "type": "dimensions",
+          "settings": {
+            "show_drawing": true
           }
         },
         "care": {
           "type": "accordion",
           "settings": {
-            "heading": "Fabric and care",
-            "content": "<p>Wash cool, inside out, and dry flat. Press on low through a cloth.</p>"
+            "heading": "Looking after it",
+            "content": "<p>Dust with a dry cloth. Wipe spills straight away and dry the wood. Oil it once a year, or whenever water stops beading.</p>"
           }
         }
       },
       "block_order": [
-        "vendor",
         "title",
+        "material",
         "price",
         "description",
         "variant-picker",
-        "size-guide",
         "quantity",
         "buy-buttons",
         "inventory",
-        "shipping",
-        "care"
+        "delivery",
+        "dimensions",
+        "care",
+        "shipping"
       ],
       "settings": {
-        "media_layout": "grid",
-        "media_ratio": "portrait",
+        "media_layout": "mosaic",
+        "media_ratio": "landscape",
         "sticky_info": true,
         "color_scheme": "scheme_1"
       }
@@ -92,10 +100,10 @@
     "related": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "Goes well with",
+        "heading": "Sits well beside",
         "heading_size": "h2",
-        "products_to_show": 4,
-        "columns": 4,
+        "products_to_show": 3,
+        "columns": 3,
         "color_scheme": "scheme_1"
       }
     }

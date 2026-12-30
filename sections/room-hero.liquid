@@ -1,0 +1,140 @@
+{%- comment -%}
+  Room hero: a wide room photo with a text panel laid over its lower corner, and one
+  product from that room in the column beside it.
+{%- endcomment -%}
+{%- assign product = section.settings.product -%}
+
+<section class="room-hero color-{{ section.settings.color_scheme }} color-scheme{% if section.settings.show_product %} room-hero--with-product{% endif %}">
+  <div class="room-hero__room">
+    <div class="room-hero__photo">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 2400
+          | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 750, 1000, 1400, 1800, 2400', sizes: '(min-width: 990px) 67vw, 100vw', alt: section.settings.image.alt
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="room-hero__panel color-{{ section.settings.panel_color_scheme }} color-scheme">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="h0">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="room-hero__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
+        <div class="button-group">
+          {%- if section.settings.button_label != blank -%}
+            <a class="button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.button_label_2 != blank -%}
+            <a class="button button--outline" href="{{ section.settings.button_link_2 | default: routes.collections_url }}">{{ section.settings.button_label_2 | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_product -%}
+    <div class="room-hero__product">
+      {%- if section.settings.product_label != blank -%}
+        <p class="room-hero__label">{{ section.settings.product_label | escape }}</p>
+      {%- endif -%}
+      {% render 'product-card', product: product, sizes: '(min-width: 990px) 60vw, 55vw', loading: 'eager' %}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.room-hero.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.room-hero.settings.image.label",
+      "info": "t:sections.room-hero.settings.image.info"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:sections.room-hero.settings.heading.label",
+      "default": "Rooms that get lived in",
+      "info": "t:sections.room-hero.settings.heading.info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.room-hero.settings.text.label",
+      "default": "<p>Say what you make, who makes it and how long it takes.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.room-hero.settings.button_label.label",
+      "default": "Shop all furniture"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.room-hero.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:sections.room-hero.settings.button_label_2.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.room-hero.settings.button_link_2.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.room-hero.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product",
+      "label": "t:sections.room-hero.settings.show_product.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "product_label",
+      "label": "t:sections.room-hero.settings.product_label.label",
+      "default": "Worth a closer look"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.room-hero.settings.product.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.room-hero.settings.header__2.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.room-hero.settings.color_scheme.label",
+      "default": "scheme_1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "panel_color_scheme",
+      "label": "t:sections.room-hero.settings.panel_color_scheme.label",
+      "default": "scheme_2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.room-hero.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

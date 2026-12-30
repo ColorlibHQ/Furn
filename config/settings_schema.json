@@ -30,20 +30,20 @@
             "type": "color",
             "id": "text",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.text.label",
-            "default": "#141414"
+            "default": "#1d2448"
           },
           {
             "type": "color",
             "id": "heading",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.heading.label",
             "info": "t:settings_schema.colors.settings.color_schemes.definition.heading.info",
-            "default": "#141414"
+            "default": "#171d4a"
           },
           {
             "type": "color",
             "id": "button",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.button.label",
-            "default": "#141414"
+            "default": "#c9421f"
           },
           {
             "type": "color",
@@ -55,19 +55,19 @@
             "type": "color",
             "id": "outline_button",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.outline_button.label",
-            "default": "#141414"
+            "default": "#1c2458"
           },
           {
             "type": "color",
             "id": "accent",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.accent.label",
-            "default": "#c8553d"
+            "default": "#c9421f"
           },
           {
             "type": "color",
             "id": "border",
             "label": "t:settings_schema.colors.settings.color_schemes.definition.border.label",
-            "default": "#e4e4e4"
+            "default": "#e2e4ed"
           }
         ],
         "role": {
@@ -100,7 +100,7 @@
         "type": "font_picker",
         "id": "heading_font",
         "label": "t:settings_schema.typography.settings.heading_font.label",
-        "default": "instrument_sans_n5"
+        "default": "bricolage_grotesque_n6"
       },
       {
         "type": "select",
@@ -146,7 +146,7 @@
         "type": "font_picker",
         "id": "body_font",
         "label": "t:settings_schema.typography.settings.body_font.label",
-        "default": "instrument_sans_n4"
+        "default": "dm_sans_n4"
       },
       {
         "type": "range",
@@ -171,7 +171,7 @@
         "step": 40,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label",
-        "default": 1600
+        "default": 1520
       },
       {
         "type": "range",
@@ -192,11 +192,11 @@
         "type": "range",
         "id": "radius_base",
         "min": 0,
-        "max": 24,
+        "max": 30,
         "step": 2,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.radius_base.label",
-        "default": 0
+        "default": 8
       },
       {
         "type": "range",
@@ -206,29 +206,13 @@
         "step": 2,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.radius_media.label",
-        "default": 0
+        "default": 14
       }
     ]
   },
   {
     "name": "t:settings_schema.product_cards.name",
     "settings": [
-      {
-        "type": "select",
-        "id": "card_layout",
-        "label": "t:settings_schema.product_cards.settings.card_layout.label",
-        "options": [
-          {
-            "value": "flush",
-            "label": "t:settings_schema.product_cards.settings.card_layout.options__1.label"
-          },
-          {
-            "value": "spaced",
-            "label": "t:settings_schema.product_cards.settings.card_layout.options__2.label"
-          }
-        ],
-        "default": "flush"
-      },
       {
         "type": "select",
         "id": "card_image_ratio",
@@ -249,9 +233,13 @@
           {
             "value": "tall",
             "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__4.label"
+          },
+          {
+            "value": "landscape",
+            "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__5.label"
           }
         ],
-        "default": "portrait"
+        "default": "landscape"
       },
       {
         "type": "checkbox",
@@ -283,6 +271,30 @@
         "id": "card_show_swatches",
         "label": "t:settings_schema.product_cards.settings.card_show_swatches.label",
         "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_size",
+        "label": "t:settings_schema.product_cards.settings.card_show_size.label",
+        "info": "t:settings_schema.product_cards.settings.card_show_size.info",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "measurement_unit",
+        "label": "t:settings_schema.product_cards.settings.measurement_unit.label",
+        "info": "t:settings_schema.product_cards.settings.measurement_unit.info",
+        "options": [
+          {
+            "value": "cm",
+            "label": "t:settings_schema.product_cards.settings.measurement_unit.options__1.label"
+          },
+          {
+            "value": "in",
+            "label": "t:settings_schema.product_cards.settings.measurement_unit.options__2.label"
+          }
+        ],
+        "default": "cm"
       }
     ]
   },

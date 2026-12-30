@@ -35,7 +35,7 @@
     >
       {%- for product in products limit: limit -%}
         <div data-animate>
-          {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+          {% render 'product-card', product: product, sizes: '(min-width: 990px) 33vw, 50vw' %}
         </div>
       {%- else -%}
         {%- for i in (1..limit) -%}

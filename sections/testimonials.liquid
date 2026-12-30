@@ -26,8 +26,8 @@
             {%- if product != blank -%}
               <a class="testimonial__product" href="{{ product.url }}">
                 {%- if product.featured_image -%}
-                  <span class="media media--portrait">
-                    {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '80, 160, 200', sizes: '3.5rem', alt: '' }}
+                  <span class="media media--landscape">
+                    {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '80, 160, 200', sizes: '5rem', alt: '' }}
                   </span>
                 {%- endif -%}
                 <span>{{ product.title | escape }}</span>

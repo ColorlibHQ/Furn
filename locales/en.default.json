@@ -5,11 +5,8 @@
       "close": "Close",
       "next_slide": "Next",
       "previous_slide": "Previous",
-      "slide_of": "Slide {{ current }} of {{ total }}",
       "new_window": "Opens in a new window.",
       "play_video": "Play video",
-      "pause_slideshow": "Pause slideshow",
-      "play_slideshow": "Play slideshow",
       "unit_price_separator": "per",
       "results": "Results"
     },
@@ -138,7 +135,24 @@
       "unavailable": "Pickup not available",
       "other_stores": "Check other stores",
       "store_info": "Store details"
-    }
+    },
+    "delivery": {
+      "made_to_order": "Made to order, ready around {{ date }}"
+    },
+    "dimensions": {
+      "title": "Dimensions",
+      "units": "Units",
+      "cm": "cm",
+      "in": "in",
+      "width": "Width",
+      "depth": "Depth",
+      "height": "Height",
+      "seat_height": "Seat height",
+      "weight": "Weight",
+      "short_width": "W {{ width }}",
+      "drawing": "Line drawing, {{ width }} wide, {{ depth }} deep and {{ height }} high"
+    },
+    "materials": "Materials"
   },
   "templates": {
     "search": {

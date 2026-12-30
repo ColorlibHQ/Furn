@@ -1,15 +1,13 @@
 {%- liquid
   assign menu = section.settings.menu
-  assign is_home = false
   assign logo_tag = 'div'
   if request.page_type == 'index'
-    assign is_home = true
     assign logo_tag = 'h1'
   endif
 -%}
 
 <div
-  class="header-wrapper color-{{ section.settings.color_scheme }} color-scheme{% if section.settings.sticky %} header-wrapper--sticky{% endif %}{% if section.settings.show_bottom_border %} header-wrapper--border{% endif %}{% if section.settings.transparent_home and is_home %} header-wrapper--overlay{% endif %}"
+  class="header-wrapper color-{{ section.settings.color_scheme }} color-scheme{% if section.settings.sticky %} header-wrapper--sticky{% endif %}{% if section.settings.show_bottom_border %} header-wrapper--border{% endif %}"
 >
   <header class="header header--{{ section.settings.layout }} page-width">
     <button type="button" class="icon-button header__menu-toggle" data-drawer-open="MenuDrawer" aria-label="{{ 'sections.header.open_menu' | t }}">
@@ -43,15 +41,43 @@
             </a>
 
             {%- if link.links.size > 0 -%}
-              {%- assign has_grandchildren = false -%}
-              {%- for child in link.links -%}
-                {%- if child.links.size > 0 -%}
-                  {%- assign has_grandchildren = true -%}
-                  {%- break -%}
-                {%- endif -%}
-              {%- endfor -%}
+              {%- liquid
+                # Columns when the menu has a third level, photos when every entry is a
+                # collection with a picture, otherwise a short list.
+                assign has_grandchildren = false
+                assign pictured = 0
+                for child in link.links
+                  if child.links.size > 0
+                    assign has_grandchildren = true
+                  endif
+                  if child.type == 'collection_link' and child.object.featured_image != blank
+                    assign pictured = pictured | plus: 1
+                  endif
+                endfor
+              -%}
 
-              {%- if has_grandchildren -%}
+              {%- if has_grandchildren == false and section.settings.mega_menu_images and pictured == link.links.size and pictured > 2 -%}
+                <div class="mega-menu">
+                  <div class="mega-menu__inner page-width">
+                    <ul class="mega-menu__rooms" role="list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}" class="mega-menu__card">
+                            <span class="media media--landscape">
+                              {{
+                                child.object.featured_image
+                                | image_url: width: 700
+                                | image_tag: loading: 'lazy', widths: '250, 350, 500, 700', sizes: '18rem', alt: ''
+                              }}
+                            </span>
+                            <span class="mega-menu__heading">{{ child.title | escape }}</span>
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+              {%- elsif has_grandchildren -%}
                 <div class="mega-menu">
                   <div class="mega-menu__inner page-width">
                     <div class="mega-menu__grid">
@@ -76,7 +102,7 @@
                           {%- if child.type == 'collection_link' and child.object.featured_image != blank and shown < 2 -%}
                             {%- assign shown = shown | plus: 1 -%}
                             <a href="{{ child.url }}" class="mega-menu__card" tabindex="-1" aria-hidden="true">
-                              <span class="media media--portrait">
+                              <span class="media media--landscape">
                                 {{
                                   child.object.featured_image
                                   | image_url: width: 600
@@ -226,13 +252,6 @@
       "id": "sticky",
       "label": "t:sections.header.settings.sticky.label",
       "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "transparent_home",
-      "label": "t:sections.header.settings.transparent_home.label",
-      "info": "t:sections.header.settings.transparent_home.info",
-      "default": false
     },
     {
       "type": "checkbox",

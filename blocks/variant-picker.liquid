@@ -34,12 +34,11 @@
               <label
                 class="variant-option__button{% if is_swatch %} variant-option__button--swatch{% endif %}{% unless value.available %} variant-option__button--unavailable{% endunless %}"
                 for="{{ input_id }}"
-                {% if is_swatch %}
-                  title="{{ value.name | escape }}"
-                  style="{% render 'swatch-style', swatch: value.swatch %}"
-                {% endif %}
               >
-                <span{% if is_swatch %} class="visually-hidden"{% endif %}>{{ value.name }}</span>
+                {%- if is_swatch -%}
+                  <span class="variant-option__sample" style="{% render 'swatch-style', swatch: value.swatch %}"></span>
+                {%- endif -%}
+                <span>{{ value.name }}</span>
                 {%- unless value.available -%}
                   <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
                 {%- endunless -%}

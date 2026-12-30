@@ -3,6 +3,14 @@
 <section class="section section--product color-{{ section.settings.color_scheme }} color-scheme">
   <s-view-event view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}"></s-view-event>
 
+  <div class="product-crumbs page-width">
+    {%- if collection != blank -%}
+      {% render 'breadcrumbs', parent_title: collection.title, parent_url: collection.url, title: product.title %}
+    {%- else -%}
+      {% render 'breadcrumbs', title: product.title %}
+    {%- endif -%}
+  </div>
+
   <div class="product page-width">
     <div class="product__media">
       {%- if media_count > 0 -%}
@@ -31,8 +39,8 @@
           {%- endif -%}
         </product-gallery>
       {%- else -%}
-        <div class="media media--portrait">
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        <div class="media media--landscape">
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
         </div>
       {%- endif -%}
     </div>
@@ -78,9 +86,13 @@
         {
           "value": "grid",
           "label": "t:sections.main-product.settings.media_layout.options__2.label"
+        },
+        {
+          "value": "mosaic",
+          "label": "t:sections.main-product.settings.media_layout.options__3.label"
         }
       ],
-      "default": "grid"
+      "default": "mosaic"
     },
     {
       "type": "select",
@@ -102,6 +114,10 @@
         {
           "value": "tall",
           "label": "t:sections.main-product.settings.media_ratio.options__4.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.main-product.settings.media_ratio.options__5.label"
         }
       ],
       "default": "portrait"
@@ -136,7 +152,10 @@
           "type": "variant-picker"
         },
         {
-          "type": "size-guide"
+          "type": "delivery-estimate"
+        },
+        {
+          "type": "dimensions"
         },
         {
           "type": "quantity"

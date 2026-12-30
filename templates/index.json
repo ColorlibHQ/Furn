@@ -1,93 +1,153 @@
 {
   "sections": {
-    "slideshow": {
-      "type": "slideshow",
+    "room-hero": {
+      "type": "room-hero",
+      "settings": {
+        "heading": "Rooms that\nget lived in",
+        "text": "<p>Solid wood furniture, built to order in our own workshop and carried in by the people who made it.</p>",
+        "button_label": "Shop all furniture",
+        "button_label_2": "Browse by room",
+        "show_product": true,
+        "product_label": "Worth a closer look",
+        "color_scheme": "scheme_1",
+        "panel_color_scheme": "scheme_2"
+      }
+    },
+    "rooms": {
+      "type": "rooms",
       "blocks": {
-        "slide-1": {
-          "type": "slide",
-          "settings": {
-            "heading": "New season,\nfewer pieces",
-            "text": "<p>Clothes to wear often and keep for years.</p>",
-            "button_label": "Shop new arrivals",
-            "button_label_2": "All categories",
-            "position": "bottom-left",
-            "text_color": "light",
-            "overlay": 35
-          }
+        "room-1": {
+          "type": "room",
+          "settings": {}
         },
-        "slide-2": {
-          "type": "slide",
-          "settings": {
-            "heading": "Built around\none good jacket",
-            "text": "<p>Tailoring that works on a Tuesday.</p>",
-            "button_label": "Shop tailoring",
-            "position": "bottom-left",
-            "text_color": "light",
-            "overlay": 35
-          }
+        "room-2": {
+          "type": "room",
+          "settings": {}
+        },
+        "room-3": {
+          "type": "room",
+          "settings": {}
+        },
+        "room-4": {
+          "type": "room",
+          "settings": {}
         }
       },
       "block_order": [
-        "slide-1",
-        "slide-2"
+        "room-1",
+        "room-2",
+        "room-3",
+        "room-4"
       ],
       "settings": {
-        "label": "Featured collections",
-        "height": "full",
-        "autoplay": false,
-        "interval": 6,
-        "color_scheme": "scheme_3"
-      }
-    },
-    "new-arrivals": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "New arrivals",
+        "heading": "Start with the room",
         "heading_size": "h2",
-        "layout": "grid",
-        "products_to_show": 8,
-        "columns": 4,
-        "columns_mobile": "2",
-        "show_view_all": true,
-        "view_all_label": "View all",
+        "link_label": "All rooms",
+        "show_count": true,
         "color_scheme": "scheme_1"
       }
     },
-    "collection-index": {
-      "type": "collection-index",
+    "popular": {
+      "type": "tabbed-collections",
       "blocks": {
-        "collection-1": {
-          "type": "collection",
+        "tab-1": {
+          "type": "tab",
           "settings": {}
         },
-        "collection-2": {
-          "type": "collection",
+        "tab-2": {
+          "type": "tab",
           "settings": {}
         },
-        "collection-3": {
-          "type": "collection",
+        "tab-3": {
+          "type": "tab",
           "settings": {}
         },
-        "collection-4": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-5": {
-          "type": "collection",
+        "tab-4": {
+          "type": "tab",
           "settings": {}
         }
       },
       "block_order": [
-        "collection-1",
-        "collection-2",
-        "collection-3",
-        "collection-4",
-        "collection-5"
+        "tab-1",
+        "tab-2",
+        "tab-3",
+        "tab-4"
       ],
       "settings": {
-        "heading": "Shop by category",
-        "show_count": true,
-        "color_scheme": "scheme_2"
+        "heading": "What people take home",
+        "heading_size": "h2",
+        "products_to_show": 6,
+        "columns": 3,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "color_scheme": "scheme_1"
+      }
+    },
+    "materials": {
+      "type": "materials",
+      "blocks": {
+        "oak": {
+          "type": "material",
+          "settings": {
+            "name": "Oak",
+            "text": "<p>Pale, hard and slow to mark. Wipe it with a damp cloth, dry it, and oil it once a year.</p>",
+            "link_label": "See what we make in it"
+          }
+        },
+        "walnut": {
+          "type": "material",
+          "settings": {
+            "name": "Walnut",
+            "text": "<p>Dark brown with a wandering grain. It gets lighter in the sun, so move ornaments now and then.</p>",
+            "link_label": "See what we make in it"
+          }
+        },
+        "ash": {
+          "type": "material",
+          "settings": {
+            "name": "Ash",
+            "text": "<p>Springy enough to bend, which is why our chair backs are made of it. Wipe up water within the hour.</p>",
+            "link_label": "See what we make in it"
+          }
+        },
+        "boucle": {
+          "type": "material",
+          "settings": {
+            "name": "Bouclé",
+            "text": "<p>Looped wool that hides crumbs and cat hair. Vacuum with the soft brush, and dab spills, never rub.</p>",
+            "link_label": "See what we make in it"
+          }
+        },
+        "linen": {
+          "type": "material",
+          "settings": {
+            "name": "Linen",
+            "text": "<p>Cool in summer and softer every year. Covers come off and wash at 30 degrees.</p>",
+            "link_label": "See what we make in it"
+          }
+        },
+        "leather": {
+          "type": "material",
+          "settings": {
+            "name": "Leather",
+            "text": "<p>Scratches fade into it. Keep it a metre from radiators and feed it with balm twice a year.</p>",
+            "link_label": "See what we make in it"
+          }
+        }
+      },
+      "block_order": [
+        "oak",
+        "walnut",
+        "ash",
+        "boucle",
+        "linen",
+        "leather"
+      ],
+      "settings": {
+        "heading": "Six materials, nothing else",
+        "heading_size": "h2",
+        "text": "<p>Pick one to see it up close and read how to look after it.</p>",
+        "color_scheme": "scheme_4"
       }
     },
     "story": {
@@ -96,21 +156,21 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Made slowly, on purpose",
+            "heading": "Eleven people and a lot of sawdust",
             "size": "h1"
           }
         },
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>We make small runs with family workshops, and we repair what we sell. If a seam gives way, send it back and we will fix it.</p>"
+            "text": "<p>Every piece is cut, joined and finished under one roof. The name of whoever built yours is pencilled on the underside.</p>"
           }
         },
         "button": {
           "type": "button",
           "settings": {
-            "label": "How we work",
-            "style": "outline"
+            "label": "Meet the workshop",
+            "style": "solid"
           }
         }
       },
@@ -122,26 +182,74 @@
       "settings": {
         "width": "full",
         "image_ratio": "landscape",
-        "image_position": "right",
+        "image_position": "left",
         "vertical_alignment": "center",
-        "color_scheme": "scheme_1"
+        "color_scheme": "scheme_3"
       }
     },
-    "best-sellers": {
+    "in-stock": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Worn on repeat",
+        "heading": "Ready this week",
         "heading_size": "h2",
         "layout": "carousel",
         "products_to_show": 8,
-        "columns": 4,
+        "columns": 3,
         "columns_mobile": "2",
         "show_view_all": true,
-        "view_all_label": "View all",
+        "view_all_label": "Everything in stock",
         "color_scheme": "scheme_1"
       }
     },
-    "testimonials": {
+    "delivery": {
+      "type": "delivery-steps",
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "time": "Today",
+            "heading": "You order",
+            "text": "<p>Choose the size and the fabric. We post samples first if you are not sure.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "time": "Weeks 1 to 5",
+            "heading": "We build it",
+            "text": "<p>One maker takes your piece from board to finish, and sends a photo when it is done.</p>"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "time": "Week 6",
+            "heading": "We call you",
+            "text": "<p>You pick a morning or an afternoon that suits you.</p>"
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "time": "Delivery day",
+            "heading": "We carry it in",
+            "text": "<p>Two people bring it to the room, put it together and take the packaging away.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ],
+      "settings": {
+        "heading": "From order to doorstep",
+        "heading_size": "h2",
+        "color_scheme": "scheme_2"
+      }
+    },
+    "reviews": {
       "type": "testimonials",
       "blocks": {
         "testimonial-1": {
@@ -163,32 +271,34 @@
         "testimonial-3"
       ],
       "settings": {
-        "heading": "What customers say",
+        "heading": "A few years later",
         "heading_size": "h2",
         "per_row": 3,
-        "color_scheme": "scheme_2"
+        "color_scheme": "scheme_1"
       }
     },
     "journal": {
       "type": "blog-posts",
       "settings": {
-        "heading": "Journal",
+        "heading": "From the workshop",
         "heading_size": "h2",
-        "blog": "news",
         "posts_to_show": 3,
         "show_excerpt": true,
         "show_view_all": true,
+        "blog": "news",
         "color_scheme": "scheme_1"
       }
     }
   },
   "order": [
-    "slideshow",
-    "new-arrivals",
-    "collection-index",
+    "room-hero",
+    "rooms",
+    "popular",
+    "materials",
     "story",
-    "best-sellers",
-    "testimonials",
+    "in-stock",
+    "delivery",
+    "reviews",
     "journal"
   ]
 }
